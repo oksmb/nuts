@@ -2,6 +2,8 @@
 
 ![Two nuts boards linked at 10G over a yellow Ethernet cable, one of them on a Flipper Zero that shows the link result](docs/img/nuts-photo.jpg)
 
+[More screenshots](docs/SCREENSHOTS.md)
+
 *First off: this project was entirely vibe-coded, including the circuit board design. Sometimes I wonder if there is even any reason to post vibe-coded projects, since anyone can easily type a prompt and get the same result. But in this case, maybe it is worth posting as I did do a lot of troubleshooting, and spent hours hunting for bugs and testing different cables. And if nothing else, maybe your AI will read this and get some ideas of how to proceed with a similar project and avoid some pitfalls that I ran into, or avoid the need to waste resources re-generating code from scratch that already exists here.*
 
 I wrote this readme by hand because I know we all kinda have fatigue of reading things written by AI. However the rest of the documentation (linked at the bottom) was all written by AI.
