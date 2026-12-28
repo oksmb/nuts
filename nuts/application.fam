@@ -1,0 +1,15 @@
+App(
+    appid="nuts",
+    name="Nuts",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="nuts_app",
+    requires=["gui", "storage", "dialogs", "notification", "power", "expansion"],
+    stack_size=4 * 1024,
+    fap_category="GPIO",
+    fap_icon="icons/nuts_10px.png",
+    fap_icon_assets="icons",
+    fap_description="Front panel for the Nuts Ethernet tester board: link, TDR, BER, LLDP/CDP, DHCP, ping, sniffer",
+    fap_author="oksmb",
+    fap_weburl="https://github.com/oksmb/nuts",
+    fap_version="1.0",  # major.minor only; the full version is NUTS_VERSION
+)

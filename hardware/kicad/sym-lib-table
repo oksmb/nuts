@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "nuts")(type "KiCad")(uri "${KIPRJMOD}/nuts.kicad_sym")(options "")(descr "Nuts project symbols"))
+)

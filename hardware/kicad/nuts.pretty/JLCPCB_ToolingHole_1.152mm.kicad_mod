@@ -1,0 +1,13 @@
+(footprint "JLCPCB_ToolingHole_1.152mm"
+	(version 20240108)
+	(generator "nuts_gen_lib")
+	(layer "F.Cu")
+	(descr "JLCPCB Economic PCBA tooling hole: 1.152 mm NPTH, 0.148 mm mask expansion")
+	(property "Reference" "TH**" (at 0 -1.3 0) (layer "F.Fab") (hide yes) (uuid "70ba8ff8-5cb2-5f03-9070-efef4d34851f") (effects (font (size 0.8 0.8) (thickness 0.15))))
+	(property "Value" "JLCPCB_ToolingHole_1.152mm" (at 0 1.3 0) (layer "F.Fab") (hide yes) (uuid "979aa391-19e1-5cba-a033-c705b693ef60") (effects (font (size 0.8 0.8) (thickness 0.15))))
+	(property "Footprint" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "82470eb8-d769-5d93-be07-5776d15fc7a3") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "c64a4106-9d45-53c8-acd7-0daf0b80a209") (effects (font (size 1 1) (thickness 0.15))))
+	(property "Description" "JLCPCB 1.152 mm tooling hole" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "a9c3c6e7-627e-59aa-a522-c0fb55b84e1e") (effects (font (size 1 1) (thickness 0.15))))
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(pad "" np_thru_hole circle (at 0 0) (size 1.152 1.152) (drill 1.152) (layers "*.Cu" "*.Mask") (solder_mask_margin 0.148) (uuid "0fcd5a19-2c8b-531c-a6cb-f9a7625cc2f1"))
+)

@@ -1,0 +1,41 @@
+(version 1)
+# Custom rules for the Nuts board; the base numbers are in nuts.kicad_pro.
+(rule "serial pairs: within the pairs"
+  (condition "A.NetClass == 'SGMII' && B.NetClass == 'SGMII'")
+  (constraint clearance (min 0.15mm)))
+(rule "serial pairs: at pads"
+  (condition "A.NetClass == 'SGMII' && (A.Type == 'Pad' || B.Type == 'Pad')")
+  (constraint clearance (min 0.15mm)))
+(rule "serial pairs: length"
+  (condition "A.NetClass == 'SGMII'")
+  (constraint length (max 30mm)))
+# 1 UI at 1.25 Gbit/s = 800 ps, about 120 mm of trace: 1 mm of skew is under 1 % of a UI
+(rule "RX pair skew"
+  (condition "A.inDiffPair('SFP_RD')")
+  (constraint skew (max 1mm)))
+(rule "TX pair skew"
+  (condition "A.inDiffPair('SFP_TD')")
+  (constraint skew (max 1mm)))
+# RGMII: 6.7 ps/mm on this stack-up. The transmitter may skew data against clock by
+# +-500 ps (RGMII 2.0); 15 mm of mismatch (100 ps) spends a fifth of that.
+(rule "RGMII: length"
+  (condition "A.NetClass == 'RGMII'")
+  (constraint length (max 50mm)))
+(rule "RGMII TX group match"
+  (condition "A.NetName == 'RGMII_TXD0' || A.NetName == 'RGMII_TXD1' || A.NetName == 'RGMII_TXD2' || A.NetName == 'RGMII_TXD3' || A.NetName == 'RGMII_TXCTL'")
+  (constraint skew (max 15mm)))
+(rule "RGMII RX group match"
+  (condition "A.NetName == 'RGMII_RXD0' || A.NetName == 'RGMII_RXD1' || A.NetName == 'RGMII_RXD2' || A.NetName == 'RGMII_RXD3' || A.NetName == 'RGMII_RXCTL'")
+  (constraint skew (max 15mm)))
+(rule "chassis isolation"
+  (condition "A.NetName == '/SFP port/CHASSIS' && B.NetName != '/SFP port/CHASSIS'")
+  (constraint clearance (min 0.3mm)))
+# Planes stop 0.5 mm from the board edge (pads and tracks keep 0.3 mm): room for the
+# V-cut where JLC attaches its assembly rails
+(rule "planes: board edge"
+  (condition "A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.5mm)))
+# Tracks and vias stay 0.8 mm from the edge, clear of the panel rails and the header tabs
+(rule "tracks and vias: board edge"
+  (condition "A.Type == 'Track' || A.Type == 'Via'")
+  (constraint edge_clearance (min 0.8mm)))

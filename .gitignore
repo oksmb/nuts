@@ -1,0 +1,9 @@
+# build outputs (release/ is tracked on purpose)
+build/
+dist/
+.vscode/
+.ufbt/
+__pycache__/
+*.pyc
+*.kicad_prl
+/bench/
